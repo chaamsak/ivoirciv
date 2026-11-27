@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>IvoirCiv · la Côte d'Ivoire en jeu de civilisation</title>
+<meta name="description" content="Carte de type Civilization de la Côte d'Ivoire, construite avec des données publiques réelles : RGPH 2021, EHCVM, profils régionaux, climat ERA5, centrales, mines, universités.">
+<meta name="theme-color" content="#0f1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <button class="brand" id="btnHome" aria-label="Accueil"><span class="logo">◈</span><span class="title">IvoirCiv</span></button>
+    <div class="lens-wrap">
+      <button id="btnLens" class="chip lens-btn"><span id="lensIcon">🗺️</span> <span id="lensName">Terrain</span> ▾</button>
+    </div>
+    <nav class="actions">
+      <button class="chip" id="btnCities" title="Villes">🏙️<span class="lbl"> Villes</span></button>
+      <button class="chip" id="btnAdvisors" title="Conseillers">👥<span class="lbl"> Conseillers</span></button>
+      <button class="chip" id="btnExplorer" title="Explorateur">📊<span class="lbl"> Explorateur</span></button>
+      <button class="chip round" id="btnHelp" title="Sources et méthode">?</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="map"></canvas>
+    <div id="legend" class="hidden"></div>
+    <div id="toggles">
+      <button class="tog on" data-layer="cities" title="Villes">🏙️</button>
+      <button class="tog on" data-layer="wonders" title="Merveilles">★</button>
+      <button class="tog" data-layer="assets" title="Énergie, mines, universités">⚡</button>
+      <button class="tog on" data-layer="rivers" title="Fleuves">〰️</button>
+      <button class="tog" data-layer="roads" title="Routes et rail">🛣️</button>
+      <button class="tog on" data-layer="borders" title="Frontières des régions">⌗</button>
+      <button class="tog" data-layer="yields" title="Rendements">🌾</button>
+    </div>
+    <div id="zoomctl"><button id="zin">+</button><button id="zout">−</button></div>
+    <div id="hint">Touchez un hexagone · pincez pour zoomer</div>
+  </main>
+
+  <section id="sheet" class="sheet hidden" aria-live="polite">
+    <div class="grab"></div>
+    <button class="close" data-close="sheet">✕</button>
+    <div id="sheetBody"></div>
+  </section>
+
+  <section id="lensMenu" class="modal hidden"><div class="panel">
+    <div class="panel-head"><h2>Lentilles</h2><button class="close" data-close="lensMenu">✕</button></div>
+    <div id="lensList"></div>
+  </div></section>
+
+  <section id="citiesModal" class="modal hidden"><div class="panel wide">
+    <div class="panel-head"><h2>Villes</h2><button class="close" data-close="citiesModal">✕</button></div>
+    <input id="citySearch" type="search" placeholder="Chercher une ville ou une région…">
+    <div id="cityList"></div>
+  </div></section>
+
+  <section id="cityView" class="modal hidden"><div class="panel wide city">
+    <div class="panel-head"><h2 id="cvTitle"></h2><button class="close" data-close="cityView">✕</button></div>
+    <div id="cvBody"></div>
+  </div></section>
+
+  <section id="advisorsModal" class="modal hidden"><div class="panel wide">
+    <div class="panel-head"><h2>Conseil des ministres</h2><button class="close" data-close="advisorsModal">✕</button></div>
+    <div id="advisorTabs"></div>
+    <div id="advisorBody"></div>
+  </div></section>
+
+  <section id="explorerModal" class="modal hidden"><div class="panel wide">
+    <div class="panel-head"><h2>Explorateur</h2><button class="close" data-close="explorerModal">✕</button></div>
+    <div class="ex-controls">
+      <label>Niveau <select id="exLevel"><option value="reg">33 régions et districts</option><option value="dep">111 départements (climat, population)</option></select></label>
+      <label>Axe X <select id="exX"></select></label>
+      <label>Axe Y <select id="exY"></select></label>
+    </div>
+    <div id="exStats"></div>
+    <svg id="exPlot" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="exTable"></div>
+  </div></section>
+
+  <section id="helpModal" class="modal hidden"><div class="panel wide">
+    <div class="panel-head"><h2>Sources et méthode</h2><button class="close" data-close="helpModal">✕</button></div>
+    <div id="helpBody"></div>
+  </div></section>
+
+  <section id="splash" class="modal"><div class="panel splash">
+    <div class="splash-logo">◈</div>
+    <h1>IvoirCiv</h1>
+    <p class="sub">La Côte d'Ivoire comme un jeu de civilisation, construite avec des données publiques réelles.</p>
+    <div id="splashStats" class="splash-stats"></div>
+    <button id="btnStart" class="cta">Entrer dans la partie</button>
+    <p class="tiny">Inspiré du projet « USA Civ » d'Andrej Karpathy. Touchez <b>?</b> pour les sources.</p>
+  </div></section>
+  <div id="loading">Chargement des données…</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -135,7 +135,7 @@ input[type=search],select{width:100%;background:var(--panel2);border:1px solid v
 @media (max-width:720px){
   .tog,#zoomctl button{width:34px;height:34px;font-size:14px;border-radius:9px}
   #toggles{gap:5px;top:8px;right:8px}
-  #hint{top:auto;bottom:calc(14px + var(--safe-b));font-size:11px}
+  #hint{top:8px;left:10px;transform:none;font-size:11px;max-width:60vw}
   #legend{font-size:11px;padding:6px 8px;max-width:62vw;bottom:calc(10px + var(--safe-b))}
   #legend .sw{margin:1px 6px 1px 0}
 }

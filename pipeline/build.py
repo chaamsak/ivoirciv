@@ -125,7 +125,7 @@ DISTRICT = {}
 for f in json.load(open(f'{RAW}/CIV_ADM1.geojson'))['features']:
     s = G.shape(f['geometry'])
     for k, g in regions_geo:
-        if s.contains(g.representative_point()): DISTRICT[k] = f['properties']['shapeName'].replace('Valle', 'Vallée').replace('Comoe', 'Comoé').replace('Denguele', 'Denguélé').replace('Sassandra-Marahoue', 'Sassandra-Marahoué').replace('Goh-Djiboua', 'Gôh-Djiboua')
+        if s.contains(g.representative_point()): DISTRICT[k] = f['properties']['shapeName'].replace('Valle Du', 'Vallée du').replace(' Du ', ' du ').replace(' De ', ' de ').replace("D'Abidjan", "d'Abidjan").replace('Comoe', 'Comoé').replace('Denguele', 'Denguélé').replace('Sassandra-Marahoue', 'Sassandra-Marahoué').replace('Goh-Djiboua', 'Gôh-Djiboua')
 
 # ---------- build hex grid ----------
 x0, y0 = proj(-8.95, 4.05); x1, y1 = proj(-2.15, 11.0)
@@ -320,7 +320,8 @@ for kk, hs in bydep.items():
     if P is None:
         P = 0
     urb = sum(town_at.get((h['q'], h['r']), 0) for h in hs)
-    if urb > 0.85 * P: f = 0.85 * P / urb
+    cap = 0.92 if kk[0] == 'abidjan' else 0.6
+    if urb > cap * P: f = cap * P / urb
     else: f = 1.0
     urb2 = urb * f; rural = P - urb2
     for h in hs:
